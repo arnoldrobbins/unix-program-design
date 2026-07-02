@@ -1,3 +1,4 @@
+.\" Reconstituted by Arnold Robbins, arnold@skeeve.com, July, 2026
 .so prog.mac
 .TL
 Program design in the UNIX\(dg
@@ -13,8 +14,9 @@ Brian W.\& Kernighan
 .PP
 Much of the power of the UNIX operating system comes from a style of
 program design that makes programs easy to use and, more important,
-easy to combine with other programs. This style has been called the use
-of software tools, and depends more on how the programs fit into the
+easy to combine with other programs. This style has been called the use of
+.I "software tools" ,
+and depends more on how the programs fit into the
 programming environment \(em how they can be used with other programs
 \(em than on how they are designed internally. But as the system has
 become commercially successful and has spread widely, this style has
@@ -48,8 +50,8 @@ and often demand it as a condition of employment.
 But the UNIX system was popular long before it was even portable, let
 alone a commercial success.  The reasons for that are more interesting.
 .PP
-Except for the initial PDP-7 version, the UNIX system was written for the
-DEC PDP-11, a machine that was (deservedly) very popular. PDP-11's were
+Except for the initial \s-1PDP\s+1-7 version, the UNIX system was written for the
+\s-1DEC PDP\s+1-11, a machine that was (deservedly) very popular. \s-1PDP\s+1-11's were
 powerful enough to do real computing, but small enough to be affordable
 by small organizations such as academic departments in universities.
 .PP
@@ -57,8 +59,11 @@ The early UNIX system was smaller but more effective and technically
 more interesting than competing systems on the same hardware. It
 provided a number of innovative applications of computer science,
 showing the benefits to be obtained by a judicious blend of theory and
-practice. Examples include the yacc parser-generator, the diff file
-comparison program, and the pervasive use of regular expressions to
+practice. Examples include the
+.CW yacc
+parser-generator, the
+.CW diff
+file comparison program, and the pervasive use of regular expressions to
 describe string patterns. These led in turn to new programming languages
 and interesting software for applications like program development,
 document preparation and circuit design.
@@ -71,7 +76,9 @@ course, as evidenced by the plethora of different versions of the system.)
 .PP
 Finally, the UNIX system provided a new style of computing, a new way of
 thinking of how to attack a problem with a computer. This style was based
-on the use of tools: using programs separately or in combination to get
+on the use of
+.I tools :
+using programs separately or in combination to get
 a job done, rather than doing it by hand, by monolithic self-sufficient
 subsystems, or by special-purpose, one-time programs. This has been
 much discussed in the literature, so we don't need to repeat it here; see
@@ -203,8 +210,9 @@ Other commands are used for other functions. For example, there are
 separate commands for file system tasks like renaming files, deleting
 them or telling how big they are. Other systems instead lump these
 into a single ``file system'' command with an internal structure
-and command language of its own. (The PIP file copy program found on
-operating systems like CP/M or RSX-11 is an example.) That approach is
+and command language of its own. (The \s-1PIP\s+1 file copy program found on
+operating systems like \s-1CP/M\s+1 or \s-1RSX\s+1-11 is an example.)
+That approach is
 not necessarily worse or better, but it is certainly against the UNIX
 philosophy. Unfortunately, such programs are not completely alien to the
 UNIX system \(em some mail-reading programs and text editors, for example,
@@ -343,7 +351,8 @@ thing well, and leave unrelated tasks to other programs.
 .CW cat 's
 job is to
 .I collect
-the data in files. Programs that collect data shouldn't change
+the data in files. Programs that collect data shouldn't
+.I change
 the data;
 .CW cat
 therefore shouldn't transform its input.
@@ -465,7 +474,8 @@ ensures compatibility with programs like
 .CW grep
 or
 .CW wc
-that expect things to be printed one per line. This ad hoc
+that expect things to be printed one per line. This
+.I "ad hoc"
 adjustment of the output format depending on the destination is not only
 distasteful, it is unique \(em no standard UNIX command has this property.
 .PP
@@ -549,16 +559,20 @@ as part of a particular program, not in a central service. One example
 is the history mechanism provided by some versions of the UNIX shell:
 commands are remembered, so it's possible to review and repeat them,
 perhaps with editing. But why should this facility be restricted to the
-shell? (It's not even general enough to pass input to programs called by
+shell? (It's not even general enough to pass input to programs called
+.I by
 the shell; it applies to shell commands only.) Certainly other programs
 could profit as well; any interactive program could benefit from the
 ability to re-execute commands. More subtly, why should the facility
-be restricted to program input? Pipes have shown that the output from
+be restricted to program
+.I input ?
+Pipes have shown that the output from
 one program is often useful as input to another. With a little editing,
 the output of commands such as
 .CW ls
-or make can be turned into commands
-or data for other programs.
+or
+.CW make
+can be turned into commands or data for other programs.
 .PP
 Another facility that could be usefully centralized is typified by the
 editor escape in some mail commands.  It is possible to pick up part of
@@ -616,7 +630,8 @@ can be selected with the mouse, edited if desired, and retransmitted.
 Since from the terminal's viewpoint all text on the display is equivalent,
 history is limited neither to the shell nor to command input. Because the
 Blit provides editing, most of the interactive features of programs like
-mail are unnecessary; they are done easily, transparently and uniformly
+.CW mail
+are unnecessary; they are done easily, transparently and uniformly
 by the terminal.
 .PP
 The most interesting facet of this work, however, is the way it removes
