@@ -1,0 +1,42 @@
+.\" Borrowed from BWK's macros from CSTR 100.
+.ig
+	programs are displayed between .P1/.P2 pairs
+	default is to indent by 1/2 inch, nofill, dP smaller
+	.P1 x causes an indent of x instead.
+
+	.P3 can be used to specify optional page-break points
+	inside .P1/.P2
+..
+.nr DV .5v	\" space before start of program
+.nr dT 5
+.de P1
+.nr P1 .4i	\" program indent in .P1
+.if \\n(.$ .nr P1 \\$1
+.br
+.nr v \\n(.v
+.di p1
+.in \\n(P1u
+.nf
+.ps -\\n(dP
+.vs -\\n(dVu
+.ft CW
+.nr t \\n(dT*\\w'x'u
+.ta 1u*\\ntu 2u*\\ntu 3u*\\ntu 4u*\\ntu 5u*\\ntu 6u*\\ntu 7u*\\ntu 8u*\\ntu 9u*\\ntu 10u*\\ntu 11u*\\ntu 12u*\\ntu 13u*\\ntu 14u*\\ntu
+..
+.de P2
+.br
+.ps \\n(PS
+.vs \\n(VSp
+.vs \\nvu
+.ft 1
+.in
+.di
+.br
+.sp \\n(DVu
+.br
+.if \\n(.$=0 .ne \\n(dnu  \" -\\n(DVu
+.p1
+.sp \\n(DVu
+.br
+.fi
+..
