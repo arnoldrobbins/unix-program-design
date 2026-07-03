@@ -1,4 +1,24 @@
 .\" Reconstituted by Arnold Robbins, arnold@skeeve.com, July, 2026
+.\"
+.\" To format:	refer -e unix_prog_design.ms | groff -ms -Tpdf > design.pdf
+.\"
+.\" Original source: http://harmful.cat-v.org/cat-v/unix_prog_design.ps
+.\"
+.\" Issues fixed in this version:
+.\"	- "byte-at-time" is now "byte-at-a-time".
+.\"	- Backquotes in   cat `cat filelist`   are now correct.
+.\"	- The UNIX first edition cat(I) manpage is now formatted correctly.
+.\"	- Markup for references is now consistently of the [n] form.
+.\"
+.\" Notable differences:
+.\"	- The formatting of the references is different. Anyone who knows
+.\"	  how to make GNU refer mimic the original markup, please
+.\"	  let me know.
+.\"
+.\" Acknowledgements:
+.\"	- Thanks to Stanley Lieber for the original PostScript.
+.\"	- Thanks to Brian Kernighan's CSTR 100 macros for .P1 and .P2.
+.\"
 .so prog.mac
 .TL
 Program design in the UNIX\(dg
