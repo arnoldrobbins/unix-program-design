@@ -16,7 +16,8 @@
 .\"	  let me know.
 .\"
 .\" Acknowledgements:
-.\"	- Thanks to Stanley Lieber for the original PostScript.
+.\"	- Thanks to Stanley Lieber, sl@stanleylieber.com, for the
+.\"	  original PostScript.
 .\"	- Thanks to Brian Kernighan's CSTR 100 macros for .P1 and .P2.
 .\"
 .so prog.mac
