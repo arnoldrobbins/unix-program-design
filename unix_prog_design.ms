@@ -1,6 +1,6 @@
 .\" Reconstituted by Arnold Robbins, arnold@skeeve.com, July, 2026
 .\"
-.\" To format:	refer -e unix_prog_design.ms | groff -ms -Tpdf > design.pdf
+.\" To format: groff -Rt -ms -Tpdf unix_prog_design.ms > design.pdf
 .\"
 .\" Add -r tj=1 to the groff command line to get the headings and
 .\" author biographies that were in the Bell Laboratories Technical
@@ -25,6 +25,14 @@
 .\"	- Thanks to Brian Kernighan's CSTR 100 macros for .P1 and .P2.
 .\"
 .so prog.mac
+.ie \(.g \{
+.R1
+accumulate
+.R2
+.ds cw CW \}
+.el \{
+.ds cw CR
+.. \}
 .TL
 Program design in the UNIX\(dg
 .FS
@@ -308,16 +316,19 @@ with features. This list comes from
 .CW cat
 on the Berkeley distribution of the UNIX system:
 .PP
-.nf
-.in .5i
-\f(CW-s\fP		strip multiple blank lines to a single instance
-\f(CW-n\fP		number the output lines
-\f(CW-b\fP		number only the non-blank lines
-\f(CW-v\fP		make non-printing characters visible
-		\f(CW-ve\fP		mark ends of lines
-		\f(CW-vt\fP		change representation of tab
-.in -.5i
-.fi
+.RS
+.TS
+Lf(\*(cw)p-1 Lp-1 S.
+\-s	strip multiple blank lines to a single instance
+\-n	number the output lines
+\-b	number only the non-blank lines
+\-v	make non-printing characters visible
+.T&
+L Lf(\*(cw)p-1 Lp-1.
+\&	\-ve	mark ends of lines
+\&	\-vt	change representation of tab
+.TE
+.RE
 .PP
 In System V, there are similar options and even a clash of naming:
 .CW -s
@@ -369,7 +380,8 @@ But what about
 .CW -v ?
 That prints non-printing characters in a visible
 representation. Making strange characters visible is a genuinely new
-function, for which no existing program is suitable. (``\f(CWsed -n l\fP'',
+function, for which no existing program is suitable. (``\c
+.CW "sed \-n l" '',
 the closest standard possibility, aborts when given very long input
 lines, which are more likely to occur in files containing non-printing
 characters.) So isn't it appropriate to add the
@@ -555,7 +567,8 @@ pr -$0 -t -l1 $*
 is the program name (\c
 .CW 2 ,
 .CW 3 ,
-etc.), so \-\f(CW$0\fP
+etc.), so \-\c
+.CW $0
 becomes \-\fIn\fP
 where
 .I n

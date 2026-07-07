@@ -19,7 +19,8 @@
 .nf
 .ps -\\n(dP
 .vs -\\n(dVu
-.ft CW
+.ie \n(.g .ft CR
+.el .ft CW
 .nr t \\n(dT*\\w'x'u
 .ta 1u*\\ntu 2u*\\ntu 3u*\\ntu 4u*\\ntu 5u*\\ntu 6u*\\ntu 7u*\\ntu 8u*\\ntu 9u*\\ntu 10u*\\ntu 11u*\\ntu 12u*\\ntu 13u*\\ntu 14u*\\ntu
 ..
@@ -28,7 +29,7 @@
 .ps \\n(PS
 .vs \\n(VSp
 .vs \\nvu
-.ft 1
+.R
 .in
 .di
 .br
