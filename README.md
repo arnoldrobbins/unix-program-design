@@ -12,6 +12,10 @@ Stanley Leiber. This file had a few problems, which I have fixed.
 Formatting instructions, differences and fixes from the original
 PostScript and acknowledgements are in comments at the front of the file.
 
+With the addition of `-r tj=1` on the `groff` command line, the document
+will include the section headings and author biographies that were in
+the 1984 _Bell Labs Technical Journal_ article.
+
 I'm making it available since it's a famous document for which it would
 be a shame to only have not-quite-correct PostScript.
 
@@ -24,4 +28,4 @@ be a shame to only have not-quite-correct PostScript.
 
 ##### Last Updated:
 
-Fri Jul  3 06:35:21 AM IDT 2026
+Tue Jul  7 08:59:55 AM IDT 2026

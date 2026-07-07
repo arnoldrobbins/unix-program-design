@@ -2,6 +2,10 @@
 .\"
 .\" To format:	refer -e unix_prog_design.ms | groff -ms -Tpdf > design.pdf
 .\"
+.\" Add -r tj=1 to the groff command line to get the headings and
+.\" author biographies that were in the Bell Laboratories Technical
+.\" Journal article.
+.\"
 .\" Original source: http://harmful.cat-v.org/cat-v/unix_prog_design.ps
 .\"
 .\" Issues fixed in this version:
@@ -48,6 +52,10 @@ interconnection. This paper discusses the elements of program design,
 showing by example good and bad design, and indicates some possible
 trends for the future.
 .AE
+.if \n(tj \{
+.NH
+INTRODUCTION
+.. \}
 .PP
 The UNIX operating system has become a great commercial success, and is
 likely to be the standard operating system for microcomputers and some
@@ -111,6 +119,10 @@ much discussed in the literature, so we don't need to repeat it here; see
 %D 1984
 .]],
 for example.
+.if \n(tj \{
+.NH
+AN EXAMPLE: CAT
+.. \}
 .PP
 The style of use and design of the tools on the system are closely
 related. The style is still evolving, and is the subject of this essay:
@@ -241,6 +253,10 @@ are large self-contained ``subsystems'' that provide their own complete
 environments and mesh poorly with the rest of the system. Most such
 subsystems, however, are usually imported from or inspired by programs on
 other operating systems with markedly different programming environments.
+.if \n(tj \{
+.NH
+CAT -v
+.. \}
 .PP
 There are some significant advantages to the traditional UNIX system
 approach. The most important is that the surrounding environment \(em
@@ -441,6 +457,10 @@ is no such program, then a new program is called for. In that case, the
 usual criteria for program design should be used: the program should
 be as general as possible, its default behavior should match the most
 common usage, and it should cooperate with other programs.
+.if \n(tj \{
+.NH
+FAST TERMINAL LINES
+.. \}
 .PP
 Let's look at these issues in the context of another problem, dealing
 with fast terminal lines. The first versions of the UNIX system were
@@ -665,6 +685,10 @@ environment and is appealing in its simplicity. If the terminal cannot
 be modified to provide the capabilities, a user-level program or perhaps
 the UNIX kernel itself could be modified fairly easily to do roughly
 what the Blit does, with similar results.
+.if \n(tj \{
+.NH
+CONCLUSIONS
+.. \}
 .PP
 The key to problem-solving on the UNIX system is to identify the right
 primitive operations and to put them at the right place. UNIX programs
@@ -684,3 +708,29 @@ the right place is always more effective than haphazard hacking.
 .[
 $LIST$
 .]
+.if \n(tj \{
+.SH
+AUTHORS
+.PP
+.B "Brian W.\& Kernighan" ,
+B.A.Sc., 1964, University of Toronto;
+Ph.D., 1969, Princeton University;
+AT&T Bell Laboratories, 1969\(em.
+Mr.\& Kernighan has been involved with heuristics for combinatorial
+optimization problems, programming methodology, software for
+document preparation, and network optimization.
+Mr.\& Kernighan is Head of the Computing Structures Research department,
+where he has worked in the areas of combinatorial
+optimization and heuristics, design automation, document preparation
+systems, programming languages, and software tools.
+Member, IEEE and ACM.
+.PP
+.B "Rob Pike" ,
+AT&T Bell Laboratories, 1980\(em.
+As a Member of the Technical Staff,
+Mr.\& Pike's best-known work at Bell Laboratories has been as co-developer
+of the Blit bitmap graphics terminal.
+His research interests include statistical mechanics and cosmology;
+his practical interests involve interactive graphics
+hardware and software.
+. \}
