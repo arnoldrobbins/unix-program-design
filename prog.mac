@@ -1,4 +1,4 @@
-.\" Borrowed from BWK's macros from CSTR 100.
+.\" Borrowed from BWK's macros from CSTR 100. -*- nroff -*- vim: ft=nroff
 .ig
 	programs are displayed between .P1/.P2 pairs
 	default is to indent by 1/2 inch, nofill, dP smaller
