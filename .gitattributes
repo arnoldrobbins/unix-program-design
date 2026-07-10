@@ -1,0 +1,2 @@
+# Exclude PostScript documents from language analysis
+*.ps linguist-vendored
