@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+.\#*
+\#*\#
+*~
+*.pdf
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
